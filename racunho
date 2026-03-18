@@ -1,0 +1,10 @@
+
+        initial_guess.each_with_index do | sub, i |
+            r = res.clone
+            r.delete_at i
+            r.insert -1, 1.0
+            sub.each_with_index do | e, j |
+                puts "E: #{e} J: #{j} Res: #{r[j]} #{e * r[j]}"
+                initial_guess[i][j] = e * r[j]
+            end
+        end
