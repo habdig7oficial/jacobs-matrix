@@ -8,3 +8,22 @@
                 initial_guess[i][j] = e * r[j]
             end
         end
+
+
+
+        initial_guess = self.iterate(p.clone, Array.new(matrix.length, 1))
+        guess = initial_guess
+        puts guess.to_s
+
+        res = self.extract_res(guess)
+
+        10.times do | i | 
+            self.substitute(p, res)
+            res = self.extract_res(guess)
+            new_res = []
+            guess.each do |h|
+                new_res << h.sum
+            end
+            res = new_res
+            puts new_res.to_s
+        end

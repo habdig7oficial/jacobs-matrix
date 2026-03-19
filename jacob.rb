@@ -39,6 +39,9 @@ class Jacob
     end
 
     def substitute(matrix, res)
+
+        puts "\n\n #{matrix.to_s} \n\n"
+
         matrix.each_with_index do | sub, i |
             r = res.clone
             r.delete_at i
@@ -54,25 +57,26 @@ class Jacob
     def calc(matrix, tolerance)
         p = self.prepare matrix
 
-        initial_guess = self.iterate(p.clone, Array.new(matrix.length, 1))
-        puts initial_guess.to_s
+        guess = self.iterate(p.clone, Array.new(matrix.length, 1))
+        puts guess.to_s
 
-        res = self.extract_res(initial_guess)
-
-        self.substitute(initial_guess, res)
-
+        res = self.extract_res(guess)
         new_res = []
-        initial_guess.each do |h|
+        guess.each do |h|
             new_res << h.sum
         end
         puts new_res.to_s
 
-        nnr = []
-        self.substitute(p, new_res)
-        p.each do |h|
-            nnr << h.sum
+        10.times do | i | 
+            self.substitute(guess, res)
+            new_res = []
+            guess.each do |h|
+                new_res.insert h.sum
+            end
+            res = new_res
+            guess = p
+            puts "Res: #{new_res.to_s}"
         end
-        puts nnr.to_s
 
     end
 
