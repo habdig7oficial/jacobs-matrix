@@ -62,16 +62,23 @@ class Jacob
         res = self.extract_res(guess)
         old_guess =  Array.new(matrix.length, 1)
 
+        target = 10 ** -3
+        i = 0
         self.substitute(guess, res)
-        10.times do | x |
+        err = 0
+        begin
             guess = self.substitute(p, res) 
             
             new_res = []
             guess.each { |h| new_res << h.sum }
-            puts "Iteration #{x+1}: #{new_res.to_s} #{guess}"
+
+            err = (new_res.map(&:abs).sum - res.map(&:abs).sum).abs
+
+            puts "Iteration #{i + 1}: #{new_res.to_s} #{err}"
             res = new_res
             old_guess = guess
-        end
+            i += 1
+        end while err > target
 
     end
 
