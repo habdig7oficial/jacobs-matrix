@@ -39,40 +39,39 @@ class Jacob
     end
 
     def substitute(matrix, res)
+        new_matrix = []
         matrix.each_with_index do | sub, i |
             r = res.clone
             r.delete_at i
             r.insert -1, 1.0
-            sub.each_with_index do | e, j |
-                #puts "E: #{e} J: #{j} Res: #{r[j]} #{e * r[j]}"
-                matrix[i][j] = e * r[j]
+            row = sub.map.with_index do | e, j |
+                #puts "E: {e} J: #{j} Res: #{r[j]} #{e * r[j]}"
+                e * r[j]
             end
+            new_matrix << row
         end
-        return matrix
+        return new_matrix
     end
 
     def calc(matrix, tolerance)
         p = self.prepare matrix
 
-        initial_guess = self.iterate(p.clone, Array.new(matrix.length, 1))
-        puts initial_guess.to_s
+        guess = self.iterate(p.clone, Array.new(matrix.length, 1))
+        puts guess.to_s
 
-        res = self.extract_res(initial_guess)
+        res = self.extract_res(guess)
+        old_guess =  Array.new(matrix.length, 1)
 
-        self.substitute(initial_guess, res)
-
-        new_res = []
-        initial_guess.each do |h|
-            new_res << h.sum
+        self.substitute(guess, res)
+        10.times do | x |
+            guess = self.substitute(p, res) 
+            
+            new_res = []
+            guess.each { |h| new_res << h.sum }
+            puts "Iteration #{x+1}: #{new_res.to_s} #{guess}"
+            res = new_res
+            old_guess = guess
         end
-        puts new_res.to_s
-
-        nnr = []
-        self.substitute(p, new_res)
-        p.each do |h|
-            nnr << h.sum
-        end
-        puts nnr.to_s
 
     end
 
